@@ -125,6 +125,7 @@ graph TD
     UC6 --> UC6_2[Manage Student Rosters]
     UC6 --> UC6_3[Manage Physical Classrooms]
 ```
+### Screen Prototypes
 
 ```
 ========================================================
