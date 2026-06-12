@@ -33,64 +33,74 @@ Before closing, Grace reviews the schedule for tomorrow. Some students need make
 
 &emsp; *Description:* Allows the user to book a lesson for a student with a specific teacher at a given time slot.
 
+#### Functional Requirements (FR)
+- FR-1.1 - Displaying teacher availability and slots https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/1
+- FR-1.2 Rejecting overlapping teacher schedule requests https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/2
+
+#### Non-Functional Requirements (NFR)
+- NFR-1 - Application Reliability https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/14
+
+---
 
 **UC-2: Manage Student Payment Status** 
 
 &emsp; *Description:* Allows tracking and recording monthly payments to ensure accounts remain active and current.
 
+#### Functional Requirements (FR)
+- FR-2.1 Recording payment details https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/3
+- FR-2.2 Dynamic payment status resolution https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/4
+
+---
 
 **UC-3: Allocate Lesson Rooms** 
 
 &emsp; *Description:* Restricts lesson scheduling to valid, non-overlapping physical classroom allocations.
 
+#### Functional Requirements (FR)
+- FR-3.1 Mandatory room allocation entry https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/5
+- FR-3.2 Hard blocking double-booked room assignments https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/6
+
+---
 
 **UC-4: Evaluate Student Level Progression** 
 
 &emsp; *Description:* Governs student tier promotions based on instructor milestones and evaluations rather than time elapsed.
 
+#### Functional Requirements (FR)
+- FR-4.1 Viewing baseline student progress attributes https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/7
+- FR-4.2 Enforcing instructor approval for tier promotion https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/8
+- FR-4.3 Update Instructor Approval for Progression https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/9
+
+---
 
 **UC-5: Generate Daily Schedule Overview** 
 
 &emsp; *Description:* Compiles a single comprehensive, consolidated overview screen showing all commitments for the next operational day.
 
+#### Functional Requirements (FR)
+- FR-5.1 Displaying master schedules https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/10
+- FR-5.2 Displaying actionable exceptions on schedule load https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/11
+
+---
 
 **UC-6: Administer School Records (Rooms, Teachers, Students, and Availability)** 
 
 &emsp; *Description:* Gives administrators the ability to manage base entity datasets (CRUD operations) and define unique baseline operational parameters.
 
+#### Functional Requirements (FR)
+- FR-6.1 Entity Registry Management https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/12
+- FR-6.2 Managing Teacher operational hours https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/13
+---
 ---
 
-## Functional Requirements
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/1
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/2
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/3
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/4
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/5
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/6
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/7
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/8
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/9
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/10
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/11
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/12
-- https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/13
-
----
-## 4. Non-Functional Requirements (NFR)
-
-* **Reliability (NFR-1):** The application must validate data inputs with 100% accuracy, ensuring that conflicting database mutations (such as overlapping room or teacher assignments) are completely blocked under all conditions.
-    * *Justification:* Grace’s primary stressor is the administrative instability caused by errors in her manual notebook system. If the system fails to perfectly protect scheduling records from conflicts, the core business objective (BR-1) cannot be met.
-
----
-
-## 5. Project Constraints
+## 3. Project Constraints
 
 1.  **UI Constraint:** The User Interface must be entirely text-based and console-driven (Command Line Interface).
 2.  **Technical Constraint:** The application must be built using the latest version of the **.NET** framework.
 
 ---
 
-## 6. System Prototype & Navigation Flow
+## 4. System Prototype & Navigation Flow
 
 ### Navigation Architecture
 
@@ -254,7 +264,7 @@ Enter Option (1-6): -
   Press any key to return...
 ```
 
-## 7. Prioritization & Strategic Matrix
+## 5. Prioritization & Strategic Matrix
 
 Using requirements engineering best practices, requirements are prioritized by logical technical dependencies and importance to Grace's workflow.
 
