@@ -78,7 +78,7 @@ Before closing, Grace reviews the schedule for tomorrow. Some students need make
 ---
 ## 4. Non-Functional Requirements (NFR)
 
-* **(Reliability):** The application must validate data inputs with 100% accuracy, ensuring that conflicting database mutations (such as overlapping room or teacher assignments) are completely blocked under all conditions.
+* **Reliability (NFR-1):** The application must validate data inputs with 100% accuracy, ensuring that conflicting database mutations (such as overlapping room or teacher assignments) are completely blocked under all conditions.
     * *Justification:* Grace’s primary stressor is the administrative instability caused by errors in her manual notebook system. If the system fails to perfectly protect scheduling records from conflicts, the core business objective (BR-1) cannot be met.
 
 ---
@@ -261,6 +261,6 @@ Using requirements engineering best practices, requirements are prioritized by l
 | Priority | Requirement Identifier | Description | Strategic Reasoning |
 | :--- | :--- | :--- | :--- |
 | **High** (Core MVP / Blocker) | <br>FR-6.1, FR-6.2| **Entity CRUD Engine & Teacher Availability Configurations** | **Data Foundation:** This acts as a hard prerequisite for all scheduling logic. The application cannot validate or book slots until teachers, operational hours, students, and physical rooms are programmatically declared in the registry. |
-| **High** (Core MVP) | <br>FR-1.1, FR-1.2<br>FR-3.1, FR-3.2| **Scheduling & Room Allocation Logic Engines** | **Core Business Goal:** Directly addresses Grace's primary operational crisis (accidental double-bookings and lack of real-time visibility into teacher availability). These are implemented concurrently with the data layer. |
+| **High** (Core MVP) | <br>FR-1.1, FR-1.2<br>FR-3.1, FR-3.2<br>NFR-1| **Scheduling & Room Allocation Logic Engines** | **Core Business Goal:** Directly addresses Grace's primary operational crisis (accidental double-bookings and lack of real-time visibility into teacher availability). These are implemented concurrently with the data layer. |
 | **Medium** (Secondary) | <br>FR-2.1, FR-2.2<br>FR-5.1, FR-5.2 | **Payment Tracking & Proactive Action Items Audit Panel** | **High Administrative Value:** Replaces Grace's unreliable paper notebook tracking system and automatically parses scheduling exceptions for the upcoming workday. It heavily depends on the foundational data models built in the High Priority tier. |
 | **Low** (Enhancement) | <br>FR-4.1, FR-4.2, FR-4.3 | **Student Progression, Level Tracking & Flag Overrides** | **Isolated Domain:** While valuable for determining lesson curriculum suitability, level tracking and teacher sign-off flags have no immediate mechanical impact on calendar conflicts. This module can safely be deferred to a subsequent feature release without disrupting the core MVP launch. |
