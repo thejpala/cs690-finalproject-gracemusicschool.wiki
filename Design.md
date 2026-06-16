@@ -2,61 +2,70 @@
 
 ```mermaid
 classDiagram
-    direction TB
-
-    class SkillLevel {
-        <<enumeration>>
-        BEGINNER
-        INTERMEDIATE
-        ADVANCED
-    }
-
+    %% Entities
     class Student {
-        -String studentId
-        -String name
-        -String contactInfo
-        -SkillLevel currentLevel
-        -Boolean instructorProgressApproval
-        +isApprovedForPromotion() Boolean
+        String studentId
+        String name
+        String contactInfo
     }
 
     class Teacher {
-        -String teacherId
-        -String name
-        -String instrumentSpecialty
-        +isAvailable(DateTime date, TimeSpan time) Boolean
+        String teacherId
+        String name
+        String instrumentSpecialty
+    }
+
+    class LessonType {
+        String lessonTypeId
+        String instrumentName
+        double hourlyRate
     }
 
     class AvailabilitySlot {
-        -DayOfWeek dayOfWeek
-        -TimeSpan startTime
-        -TimeSpan endTime
+        String teacherId
+        DayOfWeek day
+        TimeSpan startTime
+        TimeSpan endTime
+        Boolean isLeaveMarker
+    }
+
+    class StudentProgression {
+        String studentId
+        String lessonTypeId
+        SkillLevel currentLevel
+        Boolean instructorProgressApproval
     }
 
     class Room {
-        -String roomNumber
-        +isDoubleBooked(DateTime date, TimeSpan time) Boolean
+        String roomNumber
     }
 
     class Lesson {
-        -String lessonId
-        -DateTime scheduledTimestamp
-        -int durationMinutes
+        String lessonId
+        String studentId
+        String teacherId
+        String roomNumber
+        String lessonTypeId
+        DateTime scheduledTimestamp
+        int durationMinutes
     }
 
     class Payment {
-        -String paymentId
-        -DateTime datePaid
-        -double amount
-        -String coverageMonth
+        String paymentId
+        String studentId
+        String coverageMonth
+        DateTime datePaid
+        double amount
     }
 
     %% Relationships
-    Teacher "1" *-- "1..*" AvailabilitySlot : maintains
-    Student "1" *-- "0..*" Payment : makes
-    Lesson "*" --> "1" Student : enrolls
-    Lesson "*" --> "1" Teacher : conducted_by
-    Lesson "*" --> "1" Room : hosted_in
+    Lesson --> Student : "books"
+    Lesson --> Teacher : "taught by"
+    Lesson --> Room : "held in"
+    Lesson --> LessonType : "type"
+    Student "1" *-- "*" StudentProgression : "tracks"
+    Teacher "1" *-- "*" AvailabilitySlot : "defines"
+    Student "1" -- "0..*" Payment : makes
 ```
 ---
 
@@ -66,55 +75,107 @@ classDiagram
 
 ```mermaid
 graph TD
-    Start([Grace Initiates 'Book New Lesson Slot']) --> Input["Pick Student, Pick Teacher, Pick Room, Date, & Time"]
-    Input --> FetchHours["Fetch Selected Teacher's Profile & Base Operating Hours"]
+    Start([Grace Initiates 'Book New Lesson Slot']) --> Input["Select Student, Teacher, Room, Date, Time, & Instrument"]
     
-    FetchHours --> CheckHours{"Is target time within\nTeacher's operating hours?"}
+    %% Step 1: Progression Check
+    Input --> CheckProg["Fetch Progression.csv for Student + Instrument"]
+    CheckProg --> ValidProg{"Does record exist?"}
+    ValidProg -- No --> ErrProg["Display Error:\n'Student not enrolled in this instrument'"] --> EndError0([Halt Process])
     
-    CheckHours -- No --> ErrHours["Display Error:\n'Target time falls outside Teacher availability hours'"] --> EndError1([Halt Process])
+    %% Step 2: Teacher Availability
+    ValidProg -- Yes --> FetchAvailability["Scan Availability.csv for Teacher's Hours & Leave Markers"]
+    FetchAvailability --> CheckConflict{"Outside hours OR\nHas Leave Marker?"}
+    CheckConflict -- Yes --> ErrHours["Display Error:\n'Teacher is unavailable or on leave'"] --> EndError1([Halt Process])
     
-    CheckHours -- Yes --> FetchSchedule["Scan Master Registry for Overlapping Teacher Bookings"]
+    %% Step 3: Teacher Overlap
+    CheckConflict -- No --> ScanLessonsTeacher["Scan Lessons.csv for Teacher Overlaps"]
+    ScanLessonsTeacher --> CheckTeacherConflict{"Teacher already booked\nat this time?"}
+    CheckTeacherConflict -- Yes --> ErrTeacher["Display Error:\n'Teacher is already booked'"] --> EndError2([Halt Process])
     
-    FetchSchedule --> CheckTeacher{"Is Teacher already booked\nduring this timeframe?"}
+    %% Step 4: Room Overlap
+    CheckTeacherConflict -- No --> ScanLessonsRoom["Scan Lessons.csv for Room Overlaps"]
+    ScanLessonsRoom --> CheckRoomConflict{"Room already booked\nat this time?"}
+    CheckRoomConflict -- Yes --> ErrRoom["Display Error:\n'Room is already occupied'"] --> EndError3([Halt Process])
     
-    CheckTeacher -- Yes --> ErrTeacher["Render Terminal Alert:\n'Operational Blocked: Teacher is already booked!'"] --> EndError2([Halt Process])
-    
-    CheckTeacher -- No --> FetchRoom["Scan Master Registry for Overlapping Room Allocations"]
-    
-    FetchRoom --> CheckRoom{"Is selected Room already\noccupied during this timeframe?"}
-    
-    CheckRoom -- Yes --> ErrRoom["Render Terminal Alert:\n'Operational Blocked: Room is already allocated!'"] --> EndError3([Halt Process])
-    
-    CheckRoom -- No --> Instantiate["Instantiate New Lesson Object & Link Entity References"]
-    Instantiate --> Commit["Commit Transaction Records to Persistent Data Layer"]
-    Commit --> Success["Display Message:\n'Lesson scheduled successfully!'"] --> EndSuccess([Terminated Successfully])
+    %% Step 5: Finalize
+    CheckRoomConflict -- No --> Instantiate["Create Lesson Object (Includes StudentID, TeacherID, RoomID, TypeID)"]
+    Instantiate --> Commit["Append to Lessons.csv"]
+    Commit --> Success(["Lesson Created Successfully"])
 ```
 
 ### Student Level Progression Validation Workflow (UC-4)
 
 ```mermaid
 graph TD
-    Start([Grace Selects 'Promote Student Skill Level']) --> Input["Pick Student"]
-    Input --> FetchProfile["Fetch Student Profile Record From Database"]
+    Start([Grace Selects 'Promote Student']) --> Input["Pick Student & Instrument/LessonType"]
+    Input --> FetchProg["Fetch record from Progression.csv (StudentID + LessonTypeID)"]
     
-    FetchProfile --> CheckExist{"Does Student profile exist?"}
-    CheckExist -- No --> ErrExist["Display Error:\n'Student record not found'"] --> End1([Halt Process])
+    FetchProg --> CheckExist{"Record found?"}
+    CheckExist -- No --> ErrExist["Display Error:\n'No progression record for this instrument'"] --> End1([Halt Process])
     
-    CheckExist -- Yes --> ReadFlag["Read 'instructorProgressApproval' Boolean Flag State"]
+    CheckExist -- Yes --> CheckFlag{"Is 'instructorProgressApproval' TRUE?"}
     
-    ReadFlag --> CheckFlag{"Is flag value == TRUE?"}
+    CheckFlag -- No --> Deny["Display Error:\n'Promotion Denied: Instructor sign-off missing'"] --> End2([Halt Process])
     
-    CheckFlag -- No --> Deny["Block Tier Level Alteration Request\nRender Warning: 'Promotion Denied: Missing Sign-off'"] --> End2([Halt Process])
+    CheckFlag -- Yes --> CheckMax{"Is Level == ADVANCED?"}
     
-    CheckFlag -- Yes --> CheckMax{"Is currentLevel == ADVANCED?"}
+    CheckMax -- Yes --> ErrMax["Display Error:\n'Already at max level'"] --> End3([Halt Process])
     
-    CheckMax -- Yes --> ErrMax["Display Message:\n'Student is already at maximum tier level'"] --> End3([Halt Process])
-    
-    CheckMax -- No --> Advance["Advance 'currentLevel' to Next Tier\nReset 'instructorProgressApproval' to FALSE"]
-    Advance --> Commit["Commit Updated Profile Modifications to Database"]
-    Commit --> Success["Display Confirmation:\n'Student successfully promoted!'"] --> EndSuccess([Terminated Successfully])
+    CheckMax -- No --> Update["Update Level & Reset Approval to FALSE"]
+    Update --> Commit["Save changes to Progression.csv"]
+    Commit --> Success(["Student Promoted!"])
 ```
 
+### Admin Registry Update (Add/Update Teacher, Room, LessonType)
+
+```mermaid
+graph TD
+    Start([Admin Requests 'Create New Entity']) --> Input["Enter Details (ID, Name, etc.)"]
+    Input --> LoadFile["Open Registry File (Teachers.csv, Rooms.csv, or LessonTypes.csv)"]
+    
+    LoadFile --> CheckID{"Does ID already exist?"}
+    
+    CheckID -- Yes --> ErrID["Display Error:\n'ID already in use'"] --> EndError([Halt Process])
+    
+    CheckID -- No --> Validate["Verify data format"]
+    Validate --> Commit["Append record to Registry File"]
+    Commit --> Success(["Entity Created Successfully"])
+```
+
+### Student Payment Processing (UC-2)
+
+```mermaid
+graph TD
+    Start([Grace Initiates 'Record Payment']) --> Input["Pick Student, Enter Month, Enter Amount"]
+    Input --> CheckStudent["Check Students.csv for existence"]
+    
+    CheckStudent -- Not Found --> Err["Display Error:\n'Student not found'"] --> EndError([Halt Process])
+    
+    CheckStudent -- Exists --> CheckDup{"Already paid for this month?"}
+    
+    CheckDup -- Yes --> ErrDup["Display Warning:\n'Payment already recorded for this month'"] --> EndDup([Halt Process])
+    
+    CheckDup -- No --> Commit["Create Payment Object\nAppend to Payments.csv"]
+    Commit --> Success(["Payment Recorded Successfully"])
+```
+
+### Student Progression Initial Setup (Initialization)
+```mermaid
+graph TD
+    Start([Grace Initiates 'Register Instrument for Student']) --> Input["Select Student & Instrument Type"]
+    Input --> CheckRegistry{"Is Instrument Valid?"}
+    
+    CheckRegistry -- No --> Err["Error: 'Unknown Instrument'"] --> End([Halt])
+    
+    CheckRegistry -- Yes --> CheckExist{"Already enrolled in\nthis instrument?"}
+    
+    CheckExist -- Yes --> ErrExist["Error: 'Already enrolled'"] --> End
+    
+    CheckExist -- No --> Create["Set Initial Level: BEGINNER\nSet Approval: FALSE"]
+    Create --> Commit["Append to Progression.csv"]
+    Commit --> Success(["Progression Initialized"])
+```
+---
 ## UI Designs (Console Terminal Layout Mockups)
 
 ### Student Progression Workspace
