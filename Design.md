@@ -209,6 +209,41 @@ Enter Selection [1-9]: _
 ## Architecture Diagram
 
 ```mermaid
+graph LR
+    %% Styles
+    classDef layer fill:#fff,stroke:#b00,stroke-width:2px;
+
+    subgraph UserInteraction [Interaction Layer]
+        Users((Users))
+        UI[User Interface]
+    end
+
+    subgraph LogicLayer [Business Logic Layer]
+        Controller[Controller / Services]
+        Business[Business Logic Engine]
+    end
+
+    subgraph DataLayer [Data Persistence Layer]
+        Storage[Repository / DAL]
+        Files[Flat Files]
+    end
+
+    %% Flow
+    Users <--> UI
+    UI <--> Controller
+    Controller <--> Business
+    Business <--> Storage
+    Storage <--> Files
+    
+    %% MVC/Reporting integration
+    Controller -.-> UI
+    Reporting((Reporting)) <--> UI
+    Reporting <--> Business
+
+    class UI,Controller,Business,Storage,Files layer;
+```
+
+```mermaid
 graph TD
     %% Component Styles
     classDef ui fill:#e1f5fe,stroke:#01579b;
@@ -246,3 +281,4 @@ graph TD
     Repo --> IDGen
     Repo <--> CSV_Files
 ```
+
