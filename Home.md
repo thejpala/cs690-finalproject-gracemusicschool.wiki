@@ -274,3 +274,6 @@ Using requirements engineering best practices, requirements are prioritized by l
 | **High** (Core MVP) | <br>FR-1.1, FR-1.2<br>FR-3.1, FR-3.2<br>NFR-1| **Scheduling & Room Allocation Logic Engines** | **Core Business Goal:** Directly addresses Grace's primary operational crisis (accidental double-bookings and lack of real-time visibility into teacher availability). These are implemented concurrently with the data layer. |
 | **Medium** (Secondary) | <br>FR-2.1, FR-2.2<br>FR-5.1, FR-5.2 | **Payment Tracking & Proactive Action Items Audit Panel** | **High Administrative Value:** Replaces Grace's unreliable paper notebook tracking system and automatically parses scheduling exceptions for the upcoming workday. It heavily depends on the foundational data models built in the High Priority tier. |
 | **Low** (Enhancement) | <br>FR-4.1, FR-4.2, FR-4.3 | **Student Progression, Level Tracking & Flag Overrides** | **Isolated Domain:** While valuable for determining lesson curriculum suitability, level tracking and teacher sign-off flags have no immediate mechanical impact on calendar conflicts. This module can safely be deferred to a subsequent feature release without disrupting the core MVP launch. |
+
+
+[Design Document](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Design)
