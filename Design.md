@@ -136,7 +136,7 @@ The user interface is designed as a high-efficiency, terminal-based portal. Util
 
 > 1. Manage Schedule (Bookings)
   2. Manage Student Progression & Enrollment
-  3. Manage School Records (Teachers/Rooms/Instruments)
+  3. Manage School Records (Teachers/Rooms/Instruments/Students)
   4. Process Payments & Financials
   5. Daily Master Schedule Summary
   ----------------------------------------------------------
@@ -196,7 +196,8 @@ The user interface is designed as a high-efficiency, terminal-based portal. Util
  > [ Manage Teachers ]
    [ Manage Rooms ]
    [ Manage Instruments ]
- 
+   [ Manage Students ]
+
  Active Teachers:
  > [ TCH-004 ] John Doe (Piano) - $45.00/hr
    [ TCH-005 ] Jane Smith (Violin) - $50.00/hr
