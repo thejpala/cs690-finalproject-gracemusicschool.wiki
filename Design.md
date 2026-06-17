@@ -27,7 +27,6 @@ classDiagram
         -String Id
         -String Name
         -String Specialty
-        -decimal HourlyRate
         +IsAvailable(DateTime date, String timeSlot) Boolean
     }
 
@@ -160,7 +159,7 @@ The user interface is designed as a high-efficiency, terminal-based portal. Util
 
  [ VALIDATION GUARDRAILS ]
  > Active Enrollment Verified?  [ PASS ]
- > Teacher Available/No Leave?  [ PASS ]
+ > Teacher Available?           [ PASS ]
  > Room Conflict?               [ PASS ]
 
  Use UP/DOWN arrows to select:
@@ -199,8 +198,8 @@ The user interface is designed as a high-efficiency, terminal-based portal. Util
    [ Manage Students ]
 
  Active Teachers:
- > [ TCH-004 ] John Doe (Piano) - $45.00/hr
-   [ TCH-005 ] Jane Smith (Violin) - $50.00/hr
+ > [ TCH-004 ] John Doe - Piano
+   [ TCH-005 ] Jane Smith - Violin
    [ + Add New Teacher ]
 
  Action for John Doe:
@@ -217,8 +216,8 @@ The user interface is designed as a high-efficiency, terminal-based portal. Util
  PORTAL: FINANCIAL LEDGER
 ------------------------------------------------------------
  Select Student:
- > Charlie Brown (STU-108) - Balance: $150.00 DUE
-   Alice Johnson (STU-101) - Balance: $0.00
+ > Charlie Brown (STU-108) - Balance : DUE
+   Alice Johnson (STU-101) - Balance : No Due
 
  Target Student : Charlie Brown (STU-108)
  Coverage Month : 2026-06
