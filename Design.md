@@ -6,6 +6,7 @@ This domain model maps the core entities of Grace's Music School. It illustrates
 classDiagram
     direction TB
 
+    %% Data Entities (Anemic Domain Model)
     class Student {
         -String Id
         -String Name
@@ -19,15 +20,12 @@ classDiagram
         -String Instrument
         -int CurrentLevel
         -bool InstructorApproved
-        +ApprovePromotion() void
-        +PromoteToNextLevel() void
     }
 
     class Teacher {
         -String Id
         -String Name
         -String Specialty
-        +IsAvailable(DateTime date, String timeSlot) Boolean
     }
 
     class Room {
@@ -35,7 +33,6 @@ classDiagram
         -String Name
         -int Capacity
         -bool IsAvailable
-        +IsDoubleBooked(DateTime date, String timeSlot) Boolean
     }
 
     class Lesson {
@@ -53,7 +50,25 @@ classDiagram
         -decimal Amount
         -DateTime DatePaid
         -String CoverageMonth
-        +ProcessTransaction() Boolean
+    }
+
+    %% Domain Services / Managers
+    class ScheduleManager {
+        <<Service>>
+        +IsRoomDoubleBooked(Room room, DateTime date, String time) Boolean
+        +IsTeacherAvailable(Teacher teacher, DateTime date, String time) Boolean
+        +CreateLessonBooking(...) Lesson
+    }
+
+    class EnrollmentManager {
+        <<Service>>
+        +ApprovePromotion(Enrollment enrollment) void
+        +PromoteToNextLevel(Enrollment enrollment) void
+    }
+
+    class PaymentManager {
+        <<Service>>
+        +ProcessTransaction(Payment payment) Boolean
     }
 
     %% Relationships
@@ -62,6 +77,12 @@ classDiagram
     Enrollment "1" <-- "*" Lesson : booked_against
     Teacher "1" <-- "*" Lesson : conducted_by
     Room "1" <-- "*" Lesson : hosted_in
+    
+    %% Service Dependencies
+    ScheduleManager ..> Lesson : manages
+    ScheduleManager ..> Room : queries
+    EnrollmentManager ..> Enrollment : manages
+    PaymentManager ..> Payment : processes
 ```
 ---
 
@@ -77,48 +98,102 @@ Student Progression: Outlines the strict promotion logic, ensuring that no stude
 
 ```mermaid
 graph TD
-    Start([Grace Initiates 'Book New Lesson Slot']) --> Input["Select Student, Select Target Enrollment (Instrument), Pick Teacher, Room, Date, & Time"]
+    Start([Initiate 'Book New Lesson Slot']) --> Input["Select Student, Target Enrollment, Teacher, Room, Date, & Time"]
     
-    Input --> FetchSchedule
+    Input --> FetchSchedule["Fetch Master Schedule from Repository"]
 
     FetchSchedule --> CheckTeacher{"Is Teacher already booked\nduring this timeframe?"}
     
-    CheckTeacher -- Yes --> ErrTeacher["Render Terminal Alert:\n'Operational Blocked: Teacher is already booked!'"] --> EndError2([Halt Process])
+    CheckTeacher -- Yes --> ErrTeacher["Generate error notification:\n'Teacher is already booked'"] --> EndError2([Halt Process])
     
-    CheckTeacher -- No --> FetchRoom["Scan Master Registry for Overlapping Room Allocations"]
+    CheckTeacher -- No --> FetchRoom["Check Room Allocations via ScheduleManager"]
     
-    FetchRoom --> CheckRoom{"Is selected Room already\noccupied during this timeframe?"}
+    FetchRoom --> CheckRoom{"Is selected Room already\noccupied?"}
     
-    CheckRoom -- Yes --> ErrRoom["Render Terminal Alert:\n'Operational Blocked: Room is already allocated!'"] --> EndError3([Halt Process])
+    CheckRoom -- Yes --> ErrRoom["Generate error notification:\n'Room is already allocated'"] --> EndError3([Halt Process])
     
-    CheckRoom -- No --> Instantiate["Instantiate New Lesson Object & Link to EnrollmentId, TeacherId, and RoomId"]
-    Instantiate --> Commit["Commit Transaction Records to Persistent Data Layer (Lessons.csv)"]
-    Commit --> Success["Display Message:\n'Lesson scheduled successfully!'"] --> EndSuccess([Terminated Successfully])
+    CheckRoom -- No --> Instantiate["Instantiate New Lesson Object"]
+    Instantiate --> Commit["Commit Transaction to Persistent Data Layer"]
+    Commit --> Success["Display confirmation:\n'Lesson scheduled successfully'"] --> EndSuccess([Terminated Successfully])
 ```
 
 ### Student Level Progression Validation Workflow (UC-4)
 
 ```mermaid
 graph TD
-    Start([Grace Selects 'Promote Student Skill Level']) --> Input["Select Student, Select Target Enrollment (Instrument)"]
-    Input --> FetchProfile["Fetch Enrollment Record From Database"]
+    Start([Initiate 'Promote Student Skill Level']) --> Input["Select Student, Select Target Enrollment"]
+    Input --> FetchProfile["Fetch Enrollment Record from Repository"]
     
-    FetchProfile --> CheckExist{"Does Enrollment record exist?"}
-    CheckExist -- No --> ErrExist["Display Error:\n'Enrollment record not found'"] --> End1([Halt Process])
+    FetchProfile --> CheckExist{"Does Enrollment exist?"}
+    CheckExist -- No --> ErrExist["Generate error notification:\n'Enrollment not found'"] --> End1([Halt Process])
     
-    CheckExist -- Yes --> ReadFlag["Read 'InstructorApproved' Boolean Flag on Enrollment"]
+    CheckExist -- Yes --> ReadFlag["Check 'InstructorApproved' via EnrollmentManager"]
     
-    ReadFlag --> CheckFlag{"Is flag value == TRUE?"}
+    ReadFlag --> CheckFlag{"Is approved == TRUE?"}
     
-    CheckFlag -- No --> Deny["Block Tier Level Alteration Request\nRender Warning: 'Promotion Denied: Missing Sign-off'"] --> End2([Halt Process])
+    CheckFlag -- No --> Deny["Generate denial notification:\n'Missing Instructor Sign-off'"] --> End2([Halt Process])
     
-    CheckFlag -- Yes --> CheckMax{"Is CurrentLevel at System Maximum (e.g., 10)?"}
+    CheckFlag -- Yes --> CheckMax{"Is CurrentLevel at System Maximum?"}
     
-    CheckMax -- Yes --> ErrMax["Display Message:\n'Student is already at maximum tier level for this instrument'"] --> End3([Halt Process])
+    CheckMax -- Yes --> ErrMax["Generate info notification:\n'Student at maximum tier'"] --> End3([Halt Process])
     
-    CheckMax -- No --> Advance["Advance 'CurrentLevel' to Next Tier\nReset 'InstructorApproved' to FALSE"]
-    Advance --> Commit["Commit Updated Enrollment Modifications to Database (Enrollments.csv)"]
-    Commit --> Success["Display Confirmation:\n'Student instrument level successfully promoted!'"] --> EndSuccess([Terminated Successfully])
+    CheckMax -- No --> Advance["EnrollmentManager advances Level\nResets approval flag"]
+    Advance --> Commit["Commit Updated Enrollment to Repository"]
+    Commit --> Success["Display confirmation:\n'Student promoted successfully'"] --> EndSuccess([Terminated Successfully])
+```
+
+### Financial Payment Processing Workflow (UC-2)
+
+```mermaid
+graph TD
+    Start([Initiate 'Process Payment']) --> Input["Select Student, Enter Amount, Enter Coverage Month"]
+    Input --> ValidateAmt{"Is Amount > 0 and valid?"}
+    
+    ValidateAmt -- No --> ErrAmt["Generate error notification:\n'Invalid payment amount'"] --> End1([Halt Process])
+    
+    ValidateAmt -- Yes --> FetchStudent["Fetch Student Record from Repository"]
+    FetchStudent --> CheckExist{"Does Student exist?"}
+    
+    CheckExist -- No --> ErrStu["Generate error notification:\n'Student not found'"] --> End2([Halt Process])
+    
+    CheckExist -- Yes --> Process["PaymentManager Instantiates Payment Record"]
+    Process --> Commit["Commit Payment Transaction to Repository"]
+    Commit --> Success["Display confirmation:\n'Payment recorded to ledger'"] --> EndSuccess([Terminated Successfully])
+```
+
+### Add New Teacher Workflow (UC-6)
+```mermaid
+graph TD
+    Start([Initiate 'Add New Teacher']) --> Input["Enter Teacher Name, Specialty, and Hourly Rate"]
+    Input --> ValidateData{"Is all required data provided?"}
+    
+    ValidateData -- No --> ErrData["Generate error notification:\n'Missing required fields'"] --> End1([Halt Process])
+    
+    ValidateData -- Yes --> GenerateID["System Generates Unique Teacher ID"]
+    GenerateID --> CheckDuplicate{"Does ID already exist in Repository?"}
+    
+    CheckDuplicate -- Yes --> ErrDup["Generate system error:\n'ID collision detected'"] --> End2([Halt Process])
+    
+    CheckDuplicate -- No --> Instantiate["Instantiate New Teacher Object"]
+    Instantiate --> Commit["Save Teacher to Persistent Data Layer"]
+    Commit --> Success["Display confirmation:\n'Teacher added to registry'"] --> EndSuccess([Terminated Successfully])
+```
+
+### Generate Daily Master Schedule (UC-5)
+
+```mermaid
+graph TD
+    Start([Initiate 'Generate Daily Schedule']) --> Input["Select Target Date"]
+    Input --> FetchData["ReportService Queries Repository for all Lessons on Target Date"]
+    
+    FetchData --> CheckData{"Are there any Lessons booked?"}
+    
+    CheckData -- No --> EmptyReport["Generate empty schedule notification:\n'No lessons scheduled for this date'"] --> End1([Halt Process])
+    
+    CheckData -- Yes --> SortData["Sort Lessons chronologically by TimeSlot"]
+    SortData --> ResolveNames["Join Lesson data with Student, Teacher, and Room names"]
+    ResolveNames --> FormatReport["Format data into readable Schedule Matrix"]
+    FormatReport --> Output["Render Schedule to User Interface"] --> EndSuccess([Terminated Successfully])
 ```
 
 ## UI Designs (Console Terminal Layout Mockups)
@@ -278,23 +353,23 @@ graph TD
     classDef infra fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px;
     classDef files fill:#eceff1,stroke:#263238,stroke-width:2px;
 
-    subgraph UI_Layer ["GraceMusic.UI (Presentation & Composition Root)"]
+    subgraph UI_Layer ["GraceMusic.UI (Presentation Layer)"]
         ConsoleUI["ConsoleUI\n(Bootstrapper / Main Menu)"]:::ui
-        Screens["Screens\n(SchedulingScreen, ProgressionScreen, PaymentScreen, RegistryScreen)"]:::ui
+        Screens["Screens & Report Views"]:::ui
     end
 
     subgraph Core_Layer ["GraceMusic.Core (Business Rules)"]
-        Services["Domain Services\n(SchedulingService, ProgressionService, FinancialService)"]:::core
+        Services["Domain Services\n(ScheduleManager, EnrollmentManager, PaymentManager, ReportService)"]:::core
         Interfaces["Interfaces\n(IRepository<T>)"]:::core
-        Models["Domain Models\n(Student, Enrollment, Lesson, Teacher, Room, Payment)"]:::core
+        Models["Domain Entities\n(Student, Enrollment, Lesson, Teacher, Room, Payment)"]:::core
     end
 
     subgraph Infra_Layer ["GraceMusic.Infrastructure (Data Access)"]
         FileRepo["Repositories\n(FileRepository<T>)"]:::infra
     end
 
-    subgraph Storage ["File System"]
-        CSV[("CSV Flat Files\n(students.csv, enrollments.csv, lessons.csv, payments.csv, etc.)")]:::files
+    subgraph Storage ["Persistent Data Layer"]
+        DB[("Database / Flat Files\n(Abstract Data Store)")]:::files
     end
 
     %% UI Dependencies
@@ -313,6 +388,6 @@ graph TD
     ConsoleUI -->|Instantiates at startup| FileRepo
 
     %% Physical Data Flow
-    FileRepo <--> CSV
+    FileRepo <--> DB
 ```
 
