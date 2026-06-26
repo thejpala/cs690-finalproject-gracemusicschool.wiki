@@ -12,9 +12,10 @@ The deployment model operates on a cross-platform architecture requiring zero co
 The target machine must host a functioning installation of the runtime engine. 
 * **Minimum Requirement**: .NET Runtime 6.0+ or .NET SDK 6.0+
 * **Verification Command**: Open a shell terminal and execute:
-  ```bash
+```
   dotnet --list-runtimes
 ```
+
 Ensure Microsoft.NETCore.App appears within the console listing output.
 
 
