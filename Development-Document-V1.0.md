@@ -40,6 +40,7 @@ The programmatic heart of the system is `SchedulingService.GetAvailableTimeSlots
    - Check Room allocation: dailyLessons.Any(l => l.RoomId == rId && l.TimeSlot == current)
    - Check Student cross-booking: dailyLessons.Any(l => activeEnrollmentIds.Contains(l.EnrollmentId) && l.TimeSlot == current)
 5. Only intervals surviving all three evaluation gates are added to the available selection pool.
+```
 
 ## 4. Local Development Lifecycle Commands
 4.1 Dependency Installation & Infrastructure Setups
