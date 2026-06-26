@@ -98,25 +98,79 @@ Student Progression: Outlines the strict promotion logic, ensuring that no stude
 
 ```mermaid
 graph TD
-    Start([Initiate 'Book New Lesson Slot']) --> Input["Select Student, Target Enrollment, Teacher, Room, Date, & Time"]
+    Start([Administrator selects 'Book a Lesson']) --> SelectStudent[Select Student from Dropdown]
     
-    Input --> FetchSchedule["Fetch Master Schedule from Repository"]
-
-    FetchSchedule --> CheckTeacher{"Is Teacher already booked\nduring this timeframe?"}
+    SelectStudent --> CheckCancel1{Cancelled?}
+    CheckCancel1 -- Yes --> Abort([Return to Main Menu])
+    CheckCancel1 -- No --> FetchEnrollments[System fetches Student's Active Enrollments]
     
-    CheckTeacher -- Yes --> ErrTeacher["Generate error notification:\n'Teacher is already booked'"] --> EndError2([Halt Process])
+    FetchEnrollments --> SelectInstrument[Select Instrument Dropdown]
+    SelectInstrument --> CheckCancel2{Cancelled?}
+    CheckCancel2 -- Yes --> Abort
+    CheckCancel2 -- No --> FilterTeachers[System filters Teachers by Selected Instrument]
     
-    CheckTeacher -- No --> FetchRoom["Check Room Allocations via ScheduleManager"]
+    FilterTeachers --> CheckTeachers{Teachers Found?}
+    CheckTeachers -- No --> Alert[Alert: No matching teachers] --> Abort
+    CheckTeachers -- Yes --> SelectTeacher[Select Teacher Dropdown]
     
-    FetchRoom --> CheckRoom{"Is selected Room already\noccupied?"}
+    SelectTeacher --> CheckCancel3{Cancelled?}
+    CheckCancel3 -- Yes --> Abort
+    CheckCancel3 -- No --> SelectRoom[Select Room Dropdown]
     
-    CheckRoom -- Yes --> ErrRoom["Generate error notification:\n'Room is already allocated'"] --> EndError3([Halt Process])
+    SelectRoom --> CheckCancel4{Cancelled?}
+    CheckCancel4 -- Yes --> Abort
+    CheckCancel4 -- No --> EnterDate[Input Lesson Date]
     
-    CheckRoom -- No --> Instantiate["Instantiate New Lesson Object"]
-    Instantiate --> Commit["Commit Transaction to Persistent Data Layer"]
-    Commit --> Success["Display confirmation:\n'Lesson scheduled successfully'"] --> EndSuccess([Terminated Successfully])
+    EnterDate --> Engine[Constraint-Solving Engine]
+    Engine -.-> |Filters out| Block1[Outside Base Hours]
+    Engine -.-> |Filters out| Block2[Teacher Double-Booked]
+    Engine -.-> |Filters out| Block3[Room Double-Booked]
+    Engine -.-> |Filters out| Block4[Student Double-Booked]
+    
+    Engine --> OutputSlots{Available Slots Exist?}
+    OutputSlots -- No --> Error[Alert: Critical Conflict] --> Abort
+    OutputSlots -- Yes --> SelectSlot[Select Time Slot Dropdown]
+    
+    SelectSlot --> CheckCancel5{Cancelled?}
+    CheckCancel5 -- Yes --> Abort
+    CheckCancel5 -- No --> SaveData[(Write to lessons.csv)] --> Success([Print Success & Return])
 ```
-
+### Student Registration & Enrollment
+```mermaid
+graph TD
+    Start([Select 'Manage Students & Enrollments']) --> Menu[Student Menu]
+    
+    Menu --> ActionAdd[Action: Add New Student]
+    Menu --> ActionEnroll[Action: Enroll Existing]
+    
+    %% Add New Student Flow
+    ActionAdd --> InputData[Input Name & Phone]
+    InputData --> GenID1[System Generates STU-XXX]
+    GenID1 --> SaveStu[(Write to students.csv)]
+    SaveStu --> PromptEnroll{Enroll in Instrument now?}
+    PromptEnroll -- No --> Finish([Return to Menu])
+    PromptEnroll -- Yes --> SelectInst[Prompt: Select/Add Instrument]
+    
+    %% Existing Student Flow
+    ActionEnroll --> PickStu[Select Student Dropdown]
+    PickStu --> CheckCancel1{Cancelled?}
+    CheckCancel1 -- Yes --> Finish
+    CheckCancel1 -- No --> SelectInst
+    
+    %% Shared Instrument Flow
+    SelectInst --> CheckInst{New or Existing?}
+    CheckInst -- Existing --> ValidateDup[Check for Duplicate Enrollment]
+    CheckInst -- New --> InputInst[Type New Instrument Name]
+    InputInst --> SaveInst[(Write to instruments.csv)] --> ValidateDup
+    
+    ValidateDup --> CheckDup{Already Enrolled?}
+    CheckDup -- Yes --> Alert[Alert: Duplicate detected] --> Finish
+    CheckDup -- No --> InputLevel[Input Starting Level]
+    
+    InputLevel --> GenID2[System Generates ENR-XXX]
+    GenID2 --> SaveEnr[(Write to enrollments.csv)]
+    SaveEnr --> Success([Print Success & Return])
+```
 ### Student Level Progression Validation Workflow (UC-4)
 
 ```mermaid
