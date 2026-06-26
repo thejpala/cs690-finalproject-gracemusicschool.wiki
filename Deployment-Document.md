@@ -66,28 +66,3 @@ Execute the launch target manually using the underlying compiler tools from your
 ```
 dotnet run --project GraceMusic.UI
 ```
-
-## 5. Security Protocols, Database Backups, & Disaster Recovery
-5.1 Real-Time Conflict Isolation Lockouts
-To prevent file collision locks or unexpected data overwrites, never manually access or modify the .csv text files using spreadsheet applications (such as Microsoft Excel) while an administrative console user is actively navigating modules in the live runtime application UI.
-
-5.2 Backup Management Protocol
-Because the system stores its entire database state table records inside a isolated single physical location (GraceMusic.UI/data/), performing a complete hot backup requires zero software tools.
-
-Backup Frequency: Scheduled daily automated script loops or manual end-of-day archive workflows are advised.
-
-Backup Action Execution: Compress and copy the target folder tracking sub-tree contents into an isolated external archive folder path:
-```
-tar -czf /backup/path/gracemusic-data-$(date +%F).tar.gz ./GraceMusic.UI/data/
-```
-
-5.3 Disaster Recovery Procedure
-In the event of physical system failures, machine corruptions, or database structural damage:
-
-Re-provision the underlying workspace runtime via the installation steps outlined in Section 3.
-
-Terminate any active execution loop streams of the application.
-
-Unpack and overwrite the damaged GraceMusic.UI/data/ tracking path folder with your latest verified backup archive files.
-
-Restart the runtime execution application suite. System functionality will be restored instantly with zero manual recalibrations required.
