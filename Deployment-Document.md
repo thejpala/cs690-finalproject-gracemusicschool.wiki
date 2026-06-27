@@ -11,9 +11,9 @@ This application is distributed as a **self-contained executable**. This means y
 
 ### Step 1: Download the Release
 From this [distribution folder](https://github.com/thejpala/cs690-finalproject-gracemusicschool/tree/main/GraceMusic/publish) Download the distribution archive (`.zip` file) that matches your computer's Operating System:
-* **Windows**: `[GraceMusic-windows-v1.0.0.zip](https://github.com/thejpala/cs690-finalproject-gracemusicschool/blob/main/GraceMusic/publish/GraceMusic-windows-v1.0.0.zip)`
-* **macOS**: `[GraceMusic-macos-v1.0.0.zip](https://github.com/thejpala/cs690-finalproject-gracemusicschool/blob/main/GraceMusic/publish/GraceMusic-macos-v1.0.0.zip)`
-* **Linux**: `[GraceMusic-linux-v1.0.0.zip](https://github.com/thejpala/cs690-finalproject-gracemusicschool/blob/main/GraceMusic/publish/GraceMusic-linux-v1.0.0.zip)`
+* **Windows**: [GraceMusic-windows-v1.0.0.zip](https://github.com/thejpala/cs690-finalproject-gracemusicschool/blob/main/GraceMusic/publish/GraceMusic-windows-v1.0.0.zip)
+* **macOS**: [GraceMusic-macos-v1.0.0.zip](https://github.com/thejpala/cs690-finalproject-gracemusicschool/blob/main/GraceMusic/publish/GraceMusic-macos-v1.0.0.zip)
+* **Linux**: [GraceMusic-linux-v1.0.0.zip](https://github.com/thejpala/cs690-finalproject-gracemusicschool/blob/main/GraceMusic/publish/GraceMusic-linux-v1.0.0.zip)
 
 ### Step 2: Extract the Files (Crucial Step)
 You must extract the `.zip` archive to a permanent location on your computer (for example, your `Documents` or `Desktop` folder). 
