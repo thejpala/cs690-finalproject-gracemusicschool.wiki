@@ -15,6 +15,8 @@ From this [distribution folder](https://github.com/thejpala/cs690-finalproject-g
 * **macOS**: [GraceMusic-macos-v1.0.0.zip](https://github.com/thejpala/cs690-finalproject-gracemusicschool/blob/main/GraceMusic/publish/GraceMusic-macos-v1.0.0.zip)
 * **Linux**: [GraceMusic-linux-v1.0.0.zip](https://github.com/thejpala/cs690-finalproject-gracemusicschool/blob/main/GraceMusic/publish/GraceMusic-linux-v1.0.0.zip)
 
+`If the file doesn't automatically download, please click on the 'Download Raw File' button to download the file`
+
 ### Step 2: Extract the Files (Crucial Step)
 You must extract the `.zip` archive to a permanent location on your computer (for example, your `Documents` or `Desktop` folder). 
 * **Windows**: Right-click the `.zip` file and select **Extract All...**
