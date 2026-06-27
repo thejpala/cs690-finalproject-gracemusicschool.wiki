@@ -276,4 +276,13 @@ Using requirements engineering best practices, requirements are prioritized by l
 | **Low** (Enhancement) | <br>FR-4.1, FR-4.2, FR-4.3 | **Student Progression, Level Tracking & Flag Overrides** | **Isolated Domain:** While valuable for determining lesson curriculum suitability, level tracking and teacher sign-off flags have no immediate mechanical impact on calendar conflicts. This module can safely be deferred to a subsequent feature release without disrupting the core MVP launch. |
 
 
+## 📚 Documentation
+[User Guide](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/User-Documentation-V1.0)
+
+[Developer Document](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Development-Document-V1.0)
+
+[Deployment Document](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Deployment-Document)
+
 [Design Document](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Design)
+
+[Requirements Specificaitons](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki)
