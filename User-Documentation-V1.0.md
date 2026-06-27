@@ -46,16 +46,14 @@ Use this utility to check a specific instructor's open calendar windows without 
 ## 4. Module 2: School Registry & Enrollments
 
 ### 4.1 Manage Teachers
-* **View Roster**: Displays all instructors, their primary musical specialty, and their custom active operational hour configuration.
 * **Add New Teacher**: Prompts for name, instrument specialty (utilizing the dynamic instrument catalog), baseline hourly pay rate, and weekly operational hours (defaults to `09:00-17:00` if skipped).
 * **Edit Weekly Hours**: Select an instructor to re-configure their weekly operational bounds (e.g., modifying a shift to `13:00-21:00`).
 
 ### 4.2 Manage Rooms
-* **View Facilities**: Lists all operational instructional rooms and individual structural room capacities.
 * **Add New Room**: Generates a new facility entry by prompting for a user-friendly room name and its student capacity limit.
 
 ### 4.3 Manage Instruments
-* Review the active catalog of taught instruments. Adding a new entry here expands options across teacher specialties and student enrollments instantly.
+* Adding a new entry here expands options across teacher specialties and student enrollments instantly.
 
 ### 4.4 Manage Students & Enrollments
 The system treats student identity and individual instrument training independently. A single student can be enrolled in multiple separate instruments at entirely different skill levels.
