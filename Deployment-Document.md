@@ -10,7 +10,7 @@ This application is distributed as a **self-contained executable**. This means y
 ## 2. Download and Extraction
 
 ### Step 1: Download the Release
-Download the distribution archive (`.zip` file) that matches your computer's Operating System:
+From this [distribution folder](https://github.com/thejpala/cs690-finalproject-gracemusicschool/tree/main/GraceMusic/publish) Download the distribution archive (`.zip` file) that matches your computer's Operating System:
 * **Windows**: `GraceMusic-windows-v1.0.zip`
 * **macOS**: `GraceMusic-macos-v1.0.zip`
 * **Linux**: `GraceMusic-linux-v1.0.zip`
