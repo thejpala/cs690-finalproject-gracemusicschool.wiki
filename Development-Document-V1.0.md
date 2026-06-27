@@ -71,4 +71,26 @@ To run the full test suite and verify architectural compliance:
 ```
 dotnet test
 ```
+---
+## 6. How to create the Distribution Files
 
+We use the dotnet publish command to create distribution files. This compiles your code, strips away the source code, bundles the .NET runtime inside the app, and spits out a single executable file (like an .exe for Windows).
+
+Run these commands from your root workspace folder to create distribution files for Windows, Mac, and Linux:
+
+For Windows (Creates an .exe):
+```
+dotnet publish GraceMusic.UI/GraceMusic.UI.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./publish/windows
+```
+
+For macOS (Apple Silicon / M1 / M2):
+```
+dotnet publish GraceMusic.UI/GraceMusic.UI.csproj -c Release -r osx-arm64 --self-contained true -p:PublishSingleFile=true -o ./publish/macos
+```
+
+For Linux:
+```
+dotnet publish GraceMusic.UI/GraceMusic.UI.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -o ./publish/linux
+```
+
+After running these, simply go into your new ./publish/ folder, ZIP the contents of each OS folder (e.g., GraceMusic-v1.0.0-Windows.zip), and give those zip files to your users!
