@@ -39,7 +39,11 @@ You must extract the `.zip` archive to a permanent location on your computer (fo
    ```bash
    chmod +x GraceMusic.UI
    ```
-4. Launch the application:
+4. To let mac run an application developed by a non apple developer you will have to run the following
+```
+xattr -d com.apple.quarantine GraceMusic.UI
+```
+5. Launch the application:
    ```bash
    ./GraceMusic.UI
    ```
