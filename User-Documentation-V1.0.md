@@ -13,7 +13,26 @@ The application utilizes an interactive, menu-driven interface. You do not need 
 * **Dropdown Abort (< Cancel / Go Back >)**: Every selection list includes a dedicated exit option at the bottom to abort the process safely.
 
 ---
+Adding module 2 first so that the crucial data entry happens before using the application.
 
+## 4. Module 2: School Registry & Enrollments
+
+### 4.1 Manage Teachers
+* **Add New Teacher**: Prompts for name, instrument specialty (utilizing the dynamic instrument catalog), baseline hourly pay rate, and weekly operational hours (defaults to `09:00-17:00` if skipped).
+* **Edit Weekly Hours**: Select an instructor to re-configure their weekly operational bounds (e.g., modifying a shift to `13:00-21:00`).
+
+### 4.2 Manage Rooms
+* **Add New Room**: Generates a new facility entry by prompting for a user-friendly room name and its student capacity limit.
+
+### 4.3 Manage Instruments
+* Adding a new entry here expands options across teacher specialties and student enrollments instantly.
+
+### 4.4 Manage Students & Enrollments
+The system treats student identity and individual instrument training independently. A single student can be enrolled in multiple separate instruments at entirely different skill levels.
+* **Add New Student**: Input the student's name and primary contact number. The system will auto-generate a sequential tracking key (`STU-001`, `STU-002`, etc.).
+* **Initial Enrollment**: Upon saving a new student, the system prompts you to immediately bind them to an initial instrument enrollment using our interactive selector, establishing their starting tier level.
+* **Enroll Existing Student**: Select an established student from the dropdown list, choose an instrument from the catalog, and define their starting training level. The system blocks duplicate enrollments for the exact same instrument.
+ ---
 ## 3. Module 1: Lesson Scheduling & Management
 
 ### 3.1 Book a Lesson (Smart Schedule)
@@ -43,20 +62,3 @@ Use this utility to check a specific instructor's open calendar windows without 
 
 ---
 
-## 4. Module 2: School Registry & Enrollments
-
-### 4.1 Manage Teachers
-* **Add New Teacher**: Prompts for name, instrument specialty (utilizing the dynamic instrument catalog), baseline hourly pay rate, and weekly operational hours (defaults to `09:00-17:00` if skipped).
-* **Edit Weekly Hours**: Select an instructor to re-configure their weekly operational bounds (e.g., modifying a shift to `13:00-21:00`).
-
-### 4.2 Manage Rooms
-* **Add New Room**: Generates a new facility entry by prompting for a user-friendly room name and its student capacity limit.
-
-### 4.3 Manage Instruments
-* Adding a new entry here expands options across teacher specialties and student enrollments instantly.
-
-### 4.4 Manage Students & Enrollments
-The system treats student identity and individual instrument training independently. A single student can be enrolled in multiple separate instruments at entirely different skill levels.
-* **Add New Student**: Input the student's name and primary contact number. The system will auto-generate a sequential tracking key (`STU-001`, `STU-002`, etc.).
-* **Initial Enrollment**: Upon saving a new student, the system prompts you to immediately bind them to an initial instrument enrollment using our interactive selector, establishing their starting tier level.
-* **Enroll Existing Student**: Select an established student from the dropdown list, choose an instrument from the catalog, and define their starting training level. The system blocks duplicate enrollments for the exact same instrument.
