@@ -34,10 +34,7 @@ You must extract the `.zip` archive to a permanent location on your computer (fo
 
 ### For macOS Users
 1. Open the **Terminal** application (you can find it using Spotlight Search by pressing `Cmd + Space` and typing "Terminal").
-2. Navigate to your extracted folder using the `cd` command. For example, if you extracted it to your Desktop, type:
-   ```bash
-   cd ~/Desktop/GraceMusic-macos-v1.0
-   ```
+2. Navigate to your extracted folder using the `cd` command. 
 3. Grant the application permission to run (you only need to do this once):
    ```bash
    chmod +x GraceMusic.UI
@@ -50,9 +47,6 @@ You must extract the `.zip` archive to a permanent location on your computer (fo
 ### For Linux Users
 1. Open your terminal application.
 2. Navigate to your extracted folder using the `cd` command:
-   ```bash
-   cd /path/to/GraceMusic-linux-v1.0
-   ```
 3. Grant the application permission to execute (you only need to do this once):
    ```bash
    chmod +x GraceMusic.UI
