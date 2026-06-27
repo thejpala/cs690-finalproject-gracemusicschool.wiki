@@ -1,68 +1,78 @@
-# Grace's Music School - System Deployment & Operations Manual
+# Grace's Music School - System Deployment & Operations Manual (v1.0.0)
 
-## 1. Target Environment Deployment Prerequisites
-The deployment model operates on a cross-platform architecture requiring zero complex database engines or external server instances.
+## 1. Overview
+Welcome to Grace's Music School! This guide explains how to install and launch the administrative application. 
 
-### 1.1 Supported Operating Systems
-* Microsoft Windows 10 / 11 (x64, ARM64)
-* Apple macOS 12.0 Monterey or higher (Intel / Apple Silicon)
-* Linux Distributions (Ubuntu 20.04+, Debian 11+, RHEL 8+)
+This application is distributed as a **self-contained executable**. This means you do not need to install any external programming frameworks, databases, or third-party tools to run it. Everything you need is bundled directly into the download. Additionally, the application uses local files for data storage, ensuring complete privacy and portability.
 
-### 1.2 Underlying Execution Runtime Dependencies
-The target machine must host a functioning installation of the runtime engine. 
-* **Minimum Requirement**: .NET Runtime 6.0+ or .NET SDK 6.0+
-* **Verification Command**: Open a shell terminal and execute:
-```
-  dotnet --list-runtimes
-```
+---
 
-Ensure Microsoft.NETCore.App appears within the console listing output.
+## 2. Download and Extraction
 
+### Step 1: Download the Release
+Download the distribution archive (`.zip` file) that matches your computer's Operating System:
+* **Windows**: `GraceMusic-windows-v1.0.zip`
+* **macOS**: `GraceMusic-macos-v1.0.zip`
+* **Linux**: `GraceMusic-linux-v1.0.zip`
 
-## 2. Directory Topography & Binary Package Layout
-A deployment archive for v1.0.0 includes the following structural layout components:
+### Step 2: Extract the Files (Crucial Step)
+You must extract the `.zip` archive to a permanent location on your computer (for example, your `Documents` or `Desktop` folder). 
+* **Windows**: Right-click the `.zip` file and select **Extract All...**
+* **macOS**: Double-click the `.zip` file to expand it.
+* **Linux**: Right-click and select **Extract Here**, or use the `unzip` command in your terminal.
 
-```
-GraceMusic-v1.0.0/
-├── run.sh                          # High-level bootstrapper script for Linux/macOS
-├── GraceMusic.UI/                  # Main presentation binaries folder
-│   ├── GraceMusic.UI.csproj
-│   ├── Program.cs
-│   └── data/                       # Local flat file storage repository
-│       ├── students.csv
-│       ├── teachers.csv
-│       ├── rooms.csv
-│       ├── instruments.csv
-│       ├── enrollments.csv
-│       └── lessons.csv
-├── GraceMusic.Core/                # Internal business logic project assembly
-└── GraceMusic.Infrastructure/      # Data access layer project assembly
-```
+> **CRITICAL WARNING:** Do not run the application directly from inside the unextracted ZIP window. The application needs to be able to create and save data files, which it cannot do from inside a compressed archive.
 
-## 3. Provisioning & Installation Walkthrough
-Step 1: Unpack Application Binaries
-Download the system distribution archive GraceMusic-v1.0.0.zip and extract its contents into your target target storage location (e.g., /opt/gracemusic/ or C:\Program Files\GraceMusic\).
+---
 
-Step 2: Configure Execute Permissions (Linux / macOS systems)
-Elevate permissions on the shortcut boot script layer to ensure executable accessibility rights:
+## 3. Running the Application
 
-```bash
-cd /path/to/extracted/GraceMusic-v1.0.0
-chmod +x run.sh
-```
-Step 3: Initialize Data Directory
-The application relies on write access to its inner tracking repository folder. Ensure the operational workspace user account possesses full read/write directory permissions for the GraceMusic.UI/data/ folder path. If missing on initial launch, the infrastructure layer will automatically create the required path files with default empty states.
+### For Windows Users
+1. Open your newly extracted folder.
+2. Double-click the **`GraceMusic.UI.exe`** file to launch the application.
+3. *Note: Because this is a custom application, Windows SmartScreen might display a "Windows protected your PC" warning. If this happens, click **More info** and then click **Run anyway**.*
 
-## 4. Launch Instructions
-Method A: Linux and macOS Platforms (Terminal Script execution)
-Navigate directly to the extracted folder directory space and run the native boot helper tool script:
-```bash
-./run.sh
-```
+### For macOS Users
+1. Open the **Terminal** application (you can find it using Spotlight Search by pressing `Cmd + Space` and typing "Terminal").
+2. Navigate to your extracted folder using the `cd` command. For example, if you extracted it to your Desktop, type:
+   ```bash
+   cd ~/Desktop/GraceMusic-macos-v1.0
+   ```
+3. Grant the application permission to run (you only need to do this once):
+   ```bash
+   chmod +x GraceMusic.UI
+   ```
+4. Launch the application:
+   ```bash
+   ./GraceMusic.UI
+   ```
 
-Method B: Universal Cross-Platform Execution (All Operating Systems)
-Execute the launch target manually using the underlying compiler tools from your primary home root architecture path folder directory:
+### For Linux Users
+1. Open your terminal application.
+2. Navigate to your extracted folder using the `cd` command:
+   ```bash
+   cd /path/to/GraceMusic-linux-v1.0
+   ```
+3. Grant the application permission to execute (you only need to do this once):
+   ```bash
+   chmod +x GraceMusic.UI
+   ```
+4. Launch the application:
+   ```bash
+   ./GraceMusic.UI
+   ```
 
-```
-dotnet run --project GraceMusic.UI
-```
+---
+
+## 4. Data Storage & Backups
+
+### How Your Data is Stored
+When you run the application for the very first time, it will automatically create a `data/` folder in the exact same directory as the application executable. Inside this folder, it generates the underlying database files (e.g., `students.csv`, `teachers.csv`, `lessons.csv`).
+
+> **WARNING:** Do not open or edit these `.csv` files using external spreadsheet software (like Microsoft Excel) while the application is running. Doing so locks the files and will crash the application when it attempts to save a new booking or registration.
+
+### How to Backup Your System
+Because the entire database lives inside that single `data/` folder, backing up your school's records is incredibly simple:
+1. Close the Grace's Music School application.
+2. Right-click the `data/` folder and copy it to a secure location (such as a USB flash drive, Google Drive, or Dropbox).
+3. **To restore data:** Simply replace the existing `data/` folder with your backup copy. The application will instantly load your restored state the next time you launch it.
