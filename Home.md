@@ -277,12 +277,24 @@ Using requirements engineering best practices, requirements are prioritized by l
 
 
 ## 📚 Documentation
-[User Guide](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/User-Documentation-V1.0)
 
-[Developer Document](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Development-Document-V1.0)
-
-[Deployment Document](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Deployment-Document)
+[Requirements Specificaitons](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki)
 
 [Design Document](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Design)
 
-[Requirements Specificaitons](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki)
+### Iteration 1
+
+[User Guide v1.0.0](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/User-Documentation-V1.0)
+
+[Developer Document v1.0.0](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Development-Document-V1.0)
+
+[Deployment Document v1.0.0](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Deployment-Document-V1.0)
+
+### Iteration 2
+
+[User Guide v2.0.0](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/User-Documentation-V2.0)
+
+[Developer Document v2.0.0](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Development-Document-V2.0)
+
+[Deployment Document v2.0.0](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Deployment-Document-V2.0)
+
