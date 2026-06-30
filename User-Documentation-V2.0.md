@@ -77,6 +77,7 @@ FR-5.2 Displaying actionable exceptions on schedule load https://github.com/thej
 
 Understanding Data:
 ### Teachers:
+
 ```
   ID      │ Name             │ Specialty │ Rate   │ Base Hours  │
 ├─────────┼──────────────────┼───────────┼────────┼─────────────┤
@@ -86,7 +87,8 @@ Understanding Data:
 │ TCH-004 │ Will Smith       │ Piano     │ $50.00 │ 09:00-17:00 │
 │ TCH-005 │ Chris Peter      │ Guiter    │ $55.00 │ 09:00-17:00 │
 │ TCH-006 │ Peter Pan        │ Violin    │ $60.00 │ 09:00-17:00 │
-╰─────────┴──────────────────┴───────────┴────────┴─────---------```
+╰─────────┴──────────────────┴───────────┴────────┴─────---------
+```
 
 #### Students, Enrollment and Payment Status:
 
@@ -120,6 +122,7 @@ Teacher: Alice Keys
 │ 11:30 │ Studio B (Acoustic)    │ Jimi Hendrix │ ENR-002    │
 ╰───────┴────────────────────────┴──────────────┴────────────╯
 ```
+
 If you want to test with existing data please use 07/15/2026 as the date during your use
 
 ---
