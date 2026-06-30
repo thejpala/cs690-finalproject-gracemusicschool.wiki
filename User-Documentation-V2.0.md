@@ -67,6 +67,50 @@ Use this utility to check a specific instructor's open calendar windows without 
 ---
 #Iteration 2
 ---
+
+Understanding Data:
+### Teachers:
+
+  ID      │ Name             │ Specialty │ Rate   │ Base Hours  │
+├─────────┼──────────────────┼───────────┼────────┼─────────────┤
+│ TCH-001 │ Alice Keys       │ Piano     │ $50.00 │ 09:00-17:00 │
+│ TCH-002 │ Jimi Hendrix     │ Guitar    │ $55.00 │ 10:00-18:00 │
+│ TCH-003 │ Niccolo Paganini │ Violin    │ $60.00 │ 12:00-20:00 │
+│ TCH-004 │ Will Smith       │ Piano     │ $50.00 │ 09:00-17:00 │
+│ TCH-005 │ Chris Peter      │ Guiter    │ $55.00 │ 09:00-17:00 │
+│ TCH-006 │ Peter Pan        │ Violin    │ $60.00 │ 09:00-17:00 │
+╰─────────┴──────────────────┴───────────┴────────┴─────---------
+
+#### Students, Enrollment and Payment Status:
+╭─────────┬───────────────────┬───────────────────────────────┬────────────────╮
+│ ID      │ Name              │ Active Enrollments            │ Billing Status │
+├─────────┼───────────────────┼───────────────────────────────┼────────────────┤
+│ STU-001 │ Kevin McCallister │ Piano (Lvl 1), Guitar (Lvl 2) │ OVERDUE        │
+│ STU-002 │ Hermione Granger  │ Violin (Lvl 3)                │ CURRENT        │
+│ STU-003 │ Miles Morales     │ Guitar (Lvl 1)                │ OVERDUE        │
+╰─────────┴───────────────────┴───────────────────────────────┴────────────────╯
+
+#### A make Up class request is already in place for 
+Date: 07/15/2026
+Student: Miles Morales
+Instrument: Guiter
+
+### There is a leave request is also already in place for
+Date: 07/15/2026
+Teacher: Alice Keys
+
+#### Classes schedule
+                  Schedule for July 15, 2026                  
+╭───────┬────────────────────────┬──────────────┬────────────╮
+│ Time  │ Room                   │ Teacher      │ Enrollment │
+├───────┼────────────────────────┼──────────────┼────────────┤
+│ 10:00 │ Studio A (Grand Piano) │ Alice Keys   │ ENR-001    │
+│ 11:30 │ Studio B (Acoustic)    │ Jimi Hendrix │ ENR-002    │
+╰───────┴────────────────────────┴──────────────┴────────────╯
+
+If you want to test with existing data please use 07/15/2026 as the date during your use
+
+---
 ### 4.1 Student Payments & Billing Portal
 The Grace Music School system now features an automated, hybrid billing engine. The system automatically calculates a student's expected monthly tuition based on their active enrollments (defaulting to $100 per active instrument) and compares it against their recorded payments to dynamically flag their account as CURRENT or OVERDUE.
 
