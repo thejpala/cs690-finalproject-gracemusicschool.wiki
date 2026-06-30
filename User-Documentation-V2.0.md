@@ -70,8 +70,11 @@ Use this utility to check a specific instructor's open calendar windows without 
 Functional Requirements
 
 FR-2.1 Recording payment details https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/3
+
 FR-2.2 Dynamic payment status resolution https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/4
+
 FR-5.1 Displaying master schedules https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/10
+
 FR-5.2 Displaying actionable exceptions on schedule load https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/11
 
 
