@@ -70,8 +70,11 @@ Use this utility to check a specific instructor's open calendar windows without 
 Functional Requirements
 
 FR-2.1 Recording payment details https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/3
+
 FR-2.2 Dynamic payment status resolution https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/4
+
 FR-5.1 Displaying master schedules https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/10
+
 FR-5.2 Displaying actionable exceptions on schedule load https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/11
 
 
@@ -194,8 +197,11 @@ Select Option 5: Log Student Makeup Request to log a future makeup date for a st
 ---
 
 Functional Requirements (FR)
+
 FR-4.1 Viewing baseline student progress attributes https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/7
+
 FR-4.2 Enforcing instructor approval for tier promotion https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/8
+
 FR-4.3 Update Instructor Approval for Progression https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/9
 
 ### 6.1 Student Levels & Progression
