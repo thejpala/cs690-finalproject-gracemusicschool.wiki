@@ -67,10 +67,17 @@ Use this utility to check a specific instructor's open calendar windows without 
 ---
 #Iteration 2
 ---
+Functional Requirements
+
+FR-2.1 Recording payment details https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/3
+FR-2.2 Dynamic payment status resolution https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/4
+FR-5.1 Displaying master schedules https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/10
+FR-5.2 Displaying actionable exceptions on schedule load https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/11
+
 
 Understanding Data:
 ### Teachers:
-
+```
   ID      │ Name             │ Specialty │ Rate   │ Base Hours  │
 ├─────────┼──────────────────┼───────────┼────────┼─────────────┤
 │ TCH-001 │ Alice Keys       │ Piano     │ $50.00 │ 09:00-17:00 │
@@ -79,9 +86,11 @@ Understanding Data:
 │ TCH-004 │ Will Smith       │ Piano     │ $50.00 │ 09:00-17:00 │
 │ TCH-005 │ Chris Peter      │ Guiter    │ $55.00 │ 09:00-17:00 │
 │ TCH-006 │ Peter Pan        │ Violin    │ $60.00 │ 09:00-17:00 │
-╰─────────┴──────────────────┴───────────┴────────┴─────---------
+╰─────────┴──────────────────┴───────────┴────────┴─────---------```
 
 #### Students, Enrollment and Payment Status:
+
+```
 ╭─────────┬───────────────────┬───────────────────────────────┬────────────────╮
 │ ID      │ Name              │ Active Enrollments            │ Billing Status │
 ├─────────┼───────────────────┼───────────────────────────────┼────────────────┤
@@ -89,6 +98,7 @@ Understanding Data:
 │ STU-002 │ Hermione Granger  │ Violin (Lvl 3)                │ CURRENT        │
 │ STU-003 │ Miles Morales     │ Guitar (Lvl 1)                │ OVERDUE        │
 ╰─────────┴───────────────────┴───────────────────────────────┴────────────────╯
+```
 
 #### A make Up class request is already in place for 
 Date: 07/15/2026
@@ -100,6 +110,8 @@ Date: 07/15/2026
 Teacher: Alice Keys
 
 #### Classes schedule
+
+```
                   Schedule for July 15, 2026                  
 ╭───────┬────────────────────────┬──────────────┬────────────╮
 │ Time  │ Room                   │ Teacher      │ Enrollment │
@@ -107,7 +119,7 @@ Teacher: Alice Keys
 │ 10:00 │ Studio A (Grand Piano) │ Alice Keys   │ ENR-001    │
 │ 11:30 │ Studio B (Acoustic)    │ Jimi Hendrix │ ENR-002    │
 ╰───────┴────────────────────────┴──────────────┴────────────╯
-
+```
 If you want to test with existing data please use 07/15/2026 as the date during your use
 
 ---
