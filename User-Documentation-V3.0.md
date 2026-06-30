@@ -191,12 +191,12 @@ Select Option 5: Log Student Makeup Request to log a future makeup date for a st
 ---
 
 ## Iteration 3
+---
 
 Functional Requirements (FR)
 FR-4.1 Viewing baseline student progress attributes https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/7
 FR-4.2 Enforcing instructor approval for tier promotion https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/8
 FR-4.3 Update Instructor Approval for Progression https://github.com/thejpala/cs690-finalproject-gracemusicschool/issues/9
----
 
 ### 6.1 Student Levels & Progression
 The application tracks academic progress for every student on a per-instrument basis. Because skill levels dictate the curriculum, the system enforces a strict progression policy: A student cannot be promoted to the next tier without explicit sign-off from their instructor.
