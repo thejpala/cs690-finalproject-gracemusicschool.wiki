@@ -298,3 +298,11 @@ Using requirements engineering best practices, requirements are prioritized by l
 
 [Deployment Document v2.0.0](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Deployment-Document-V2.0)
 
+### Iteration 3
+
+[User Guide v3.0.0](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/User-Documentation-V3.0)
+
+[Developer Document v3.0.0](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Development-Document-V3.0)
+
+[Deployment Document v3.0.0](https://github.com/thejpala/cs690-finalproject-gracemusicschool/wiki/Deployment-Document-V3.0)
+
